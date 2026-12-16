@@ -18,6 +18,6 @@ jobs:
           python-version: "3.14"
           cache: "pip"
       - name: Install requirements
-        runs: pip install -r requirements.txt
+        run: pip install -r requirements.txt
       - name: Runs Pytest
-        runs: pytest -v
+        run: pytest -v

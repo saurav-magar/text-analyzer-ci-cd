@@ -22,3 +22,9 @@ jobs:
         run: pip install -r requirements.txt
       - name: Runs Pytest
         run: pytest -v
+      - name: Dockerizing the project
+        run: docker build -t text-analyzer-app .
+      - name: Build testing Docker image
+        run: docker build -f Dockerfile.test -t text-analyzer-test .
+      - name: Run Tests Inside Docker
+        run: docker run --rm text-analyzer-test

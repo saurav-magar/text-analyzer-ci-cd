@@ -1,0 +1,13 @@
+# creating docker test file
+
+FROM python:3.14
+
+WORKDIR /app
+
+COPY requirements.txt /app
+
+RUN pip install -r requirements.txt
+
+COPY text_analyzer.py test_text_analyzer.py /app
+
+CMD ["pytest","-v","/app/test_text_analyzer.py"]

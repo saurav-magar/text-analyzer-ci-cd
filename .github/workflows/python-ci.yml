@@ -28,3 +28,12 @@ jobs:
         run: docker build -f Dockerfile.test -t text-analyzer-test .
       - name: Run Tests Inside Docker
         run: docker run --rm text-analyzer-test
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Tag Docker Image
+        run: docker tag text-analyzer-app ${{ secrets.DOCKERHUB_USERNAME }}/text-analyzer:latest 
+      - name: Push Docker Image
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/text-analyzer:latest
